@@ -1,0 +1,64 @@
+import "../components/Sidebar.css";
+import { NavLink, useNavigate  } from "react-router-dom";
+import { useState, useEffect } from "react";
+export default function Sidebar() {
+   const navigate = useNavigate();
+   const handleLogout = () => {
+    localStorage.removeItem("adminToken");  //   clear token
+    localStorage.removeItem("adminRole");   //   clear role
+    navigate("/admin/login");               //   redirect to login
+  };
+  const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+    let ignore = false;
+    async function loadOrders() {
+      try {
+        const res = await fetch("/api/order/all");
+        const data = await res.json();
+        if (!ignore && data.success) setOrders(data.orders);
+      } catch (err) {
+        console.error("Failed to fetch orders", err);
+      }
+    }
+
+    loadOrders();
+    return () => {
+      ignore = true;
+    };
+  }, []);
+  return (
+    <div className="sidebar">
+      <div className="sidebar_logo">
+        <span className="sb_logo">
+          <img src="../images/logo_transparent.png" alt="logo" />
+        </span>
+      </div>
+      <ul>
+        <li>
+          <NavLink to="/admin/dashboard" className={({isActive})=> isActive ? "active" : ""}>Dashboard</NavLink>
+        </li>
+        <li>
+          <NavLink to="/admin/products" className={({isActive})=> isActive ? "active" : ""}>Products</NavLink>
+        </li>
+        <li>
+          <NavLink to="/admin/Categories" className={({isActive})=> isActive ? "active" : ""}>Categories</NavLink>
+        </li>
+        <li>
+          <NavLink to="/admin/orders" className={({isActive})=> isActive ? "active" : ""}>
+            Orders <span className="sidebar_order-count">{orders.length}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/admin/delivery-slots" className={({isActive})=> isActive ? "active" : ""}>Delivery Slots</NavLink>
+        </li>
+        <li>
+          <NavLink to="/admin/users" className={({isActive})=> isActive ? "active" : ""}>Users</NavLink>
+        </li>
+        <li>
+          <NavLink to="/admin/login" onClick={handleLogout}>Logout</NavLink>
+        </li>
+      </ul>
+    </div>
+  );
+}

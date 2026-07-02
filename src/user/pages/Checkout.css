@@ -1,0 +1,408 @@
+.checkkout_mian {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.checkout_wrapper {
+  width: 100%;
+  display: inline-block;
+  padding: 3.125rem 1.5rem;
+  background: var(--bg);
+  margin-top: 136px;
+  margin-bottom: 1px;
+}
+label {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  font-weight: 400;
+  display: inline-block;
+}
+.cart_contact_main {
+  width: 65%;
+}
+.cart_contact {
+  padding: 2rem;
+  background: #fff;
+  border-radius: 20px;
+  margin-bottom: 2rem;
+}
+.place_order_area {
+  width: 35%;
+  padding: 2rem;
+  border-radius: 20px;
+  background: #fff;
+}
+.opt_wrapper_inner {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+}
+.opt_wrapper_inner .input-field {
+  text-align: center;
+}
+.opt_wrapper p {
+  margin-bottom: 1rem;
+  position: relative;
+  top: -7px;
+}
+.otp_actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.otp_action_btn,
+.otp_verify_btn {
+  border: 1px solid var(--link);
+  background: var(--link);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+.otp_action_btn {
+  padding: 8px 14px;
+}
+.otp_verify_btn {
+  margin-top: 12px;
+  padding: 9px 16px;
+}
+.otp_action_btn:disabled,
+.otp_verify_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.otp_verified {
+  color: #065f46;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.otp_hint_text,
+.otp_success_text {
+  top: 0 !important;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.otp_hint_text {
+  color: #64748b;
+}
+.otp_success_text {
+  color: #065f46;
+}
+.cart_contacts_inner {
+  display: flex;
+  gap: 1%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.form_group {
+  width: 49%;
+}
+.text-danger {
+  color: var(--danger);
+}
+.cart_contact textarea {
+  min-height: 100px;
+}
+.section-title {
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+.grand_total,
+.net_total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.net_total p {
+  margin: 1rem 0;
+  font-weight: 700;
+}
+.place_order_btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--link);
+  color: white;
+  border: 1px solid var(--link);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+}
+.place_order_btn:hover {
+  background: transparent;
+  color: var(--link);
+}
+.input-error {
+  border: 1.5px solid #e53e3e !important;
+  background-color: #fff5f5;
+}
+
+.field-error {
+  color: #e53e3e;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+.cart_contacts_inner .field-error,
+.delv_info_wrapper .field-error,
+.opt_wrapper .field-error {
+  position: relative;
+  top: -11px;
+}
+.back_to {
+  border: 0;
+  background: var(--link);
+  color: var(--white);
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+/* ── Payment Methods ─────────────────────────────────── */
+.payment_methods {
+  margin: 20px 0;
+}
+
+.payment_methods_title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0 0 12px;
+  text-transform: capitalize;
+}
+
+.payment_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.payment_card {
+  position: relative;
+  cursor: pointer;
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.payment_card:hover {
+  border-color: #c7d2fe;
+  background: #fafafa;
+}
+
+.payment_card.active {
+  border: 2px solid #4f46e5;
+  background: #fafbff;
+}
+
+.payment_card input[type="radio"] {
+  display: none;
+}
+
+.payment_checkmark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.payment_icon_wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.payment_icon_wrap img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.payment_card_label {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: #111827;
+}
+
+.payment_card_sub {
+  font-size: 11px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* ── Mobile number field ─────────────────────────────── */
+.payment_mobile_field {
+  margin-top: 12px;
+  background: #f9fafb;
+  border: 0.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.payment_mobile_field label {
+  font-size: 13px;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.payment_mobile_hint {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+.use-location-btn {
+  background: #f0f8ff;
+  border: 1px solid #4a90d9;
+  color: #4a90d9;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.use-location-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.checkout-map {
+  height: 250px;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.map-hint {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+}
+.express_delivery p {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.delivery_section {
+  display: flex;
+  border-top: 1px solid var(--bg);
+  padding-top: 1rem;
+}
+.delv_time {
+  padding: 1rem 0 1.5rem;
+}
+.how_to_delvery h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-h);
+}
+.how_to_delvery p {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 1.5rem;  
+}
+.count_div {
+  width: 24px;
+  height: 24px;
+  background: var(--link);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+.d-felx-delvery {
+  display: flex;
+  gap: 20px;
+}
+.delv_charge .count_div {
+  margin: 0 0 1rem;
+}
+.slot-section-title {
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--text-h);
+}
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 992px) {
+  .place_order_area {
+    padding: 1.5rem;
+  }
+  .checkkout_mian {
+    flex-direction: column;
+  }
+
+  .cart_contact_main,
+  .place_order_area {
+    width: 100%;
+  }
+  .checkout_wrapper {
+    padding: 2rem;
+    margin-top: 120px;
+  }
+}
+@media (max-width: 575px) {
+  .payment_grid {
+    grid-template-columns: 1fr;
+  }
+  .delivery_section {
+    flex-direction: column;
+  }
+  .slots-grid {
+    grid-template-columns: 1fr!important;
+  }
+
+  .payment_card {
+    flex-direction: row;
+    padding: 12px 14px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .payment_card_label,
+  .payment_card_sub {
+    text-align: left;
+  }
+  .form_group {
+    width: 100%;
+}
+}
